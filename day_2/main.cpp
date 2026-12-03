@@ -34,16 +34,7 @@ int distance(char current, char instruction)
     return (d > 0) ? d : d + 6;
 }
 
-int main(int argc, char **argv)
-{
-    if (argc < 2) return err_exit("File arg not provided");
-
-    std::ifstream file { argv[1] };
-    if (!file) return err_exit("Failed to open file");
-
-    std::string instructions;
-    file >> instructions;
-
+void part_1(std::string_view instructions) {
     char current = 'r';
     int dist = 0;
     int total = 0;
@@ -54,5 +45,22 @@ int main(int argc, char **argv)
         current = instr;
     }
 
-    std::cout << "Distance travelled: " << total << '\n';
+    std::cout << "Part 1: " << total << '\n';
+}
+
+void part_2(std::string instructions)
+
+int main(int argc, char **argv)
+{
+    if (argc < 2) return err_exit("File arg not provided");
+
+    std::ifstream file { argv[1] };
+    if (!file) return err_exit("Failed to open file");
+
+    std::string instructions;
+    file >> instructions;
+
+    part_1(instructions);
+
+    part_2(instructions);
 }
