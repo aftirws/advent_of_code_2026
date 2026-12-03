@@ -31,7 +31,6 @@ int value(char c)
 int distance(char current, char instruction)
 {
     int d = value(instruction) - value(current);
-
     return (d > 0) ? d : d + 6;
 }
 
@@ -46,13 +45,13 @@ int main(int argc, char **argv)
     file >> instructions;
 
     char current = 'r';
-    int d = 0;
+    int dist = 0;
     int total = 0;
-    for (char instruction : instructions)
+    for (char instr: instructions)
     {
-        d = distance(current, instruction);
-        total += d;
-        current = instruction;
+        dist = distance(current, instr);
+        total += dist;
+        current = instr;
     }
 
     std::cout << "Distance travelled: " << total << '\n';
