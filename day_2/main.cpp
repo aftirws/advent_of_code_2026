@@ -47,7 +47,7 @@ int main(int argc, char **argv)
     char current = 'r';
     int dist = 0;
     int total = 0;
-    for (char instr: instructions)
+    for (char instr : instructions)
     {
         dist = distance(current, instr);
         total += dist;
