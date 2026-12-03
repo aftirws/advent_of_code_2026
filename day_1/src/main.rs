@@ -1,58 +1,43 @@
 use std::{
-    collections::HashMap,
-    env,
-    fs::File,
-    io::{self, Read},
+    collections::HashMap, env, error::Error, fs,
     process::exit,
 };
 
-fn part_1(counts: &mut Vec<(&i32, &i32)>) {
-    counts.sort_by(|k, v| v.1.cmp(k.1));
-
-    let mut result = 1;
-    counts
-        .iter()
-        .take(3)
-        .for_each(|(key, _)| result *= *key);
-
-    println!("Part 1: {result}");
-}
-
-fn part_2(counts: &mut Vec<(&i32, &i32)>) {
-    counts.sort_by(|k, v| k.1.cmp(v.1));
-
-    let mut result = 1;
-    counts
-        .iter()
-        .take(3)
-        .for_each(|(key, _)| result *= *key);
-
-    println!("Part 1: {result}");
-}
-
-fn main() -> io::Result<()> {
+fn main() -> Result<(), Box<dyn Error>> {
     let file_name =
         env::args().nth(1).unwrap_or_else(|| {
             eprintln!("File arg not provided");
             exit(1);
         });
 
-    let mut file = File::open(file_name)?;
-    let mut buf = String::new();
-    file.read_to_string(&mut buf)?;
-    let ids: Vec<i32> =
-        buf.lines().map(|l| l.parse().unwrap()).collect();
+    let contents = fs::read_to_string(file_name)?;
+    let mut frequencies: HashMap<i32, usize> =
+        HashMap::new();
 
-    let counts =
-        ids.iter().fold(HashMap::new(), |mut map, id| {
-            *map.entry(*id).or_insert(0) += 1;
-            map
-        });
+    for line in contents.lines() {
+        let id: i32 = line.parse()?;
+        *frequencies.entry(id).or_insert(0) += 1;
+    }
 
-    let mut counts: Vec<_> = counts.iter().collect();
+    let mut frequencies: Vec<(i32, usize)> =
+        frequencies.into_iter().collect();
 
-    part_1(&mut counts);
-    part_2(&mut counts);
+    frequencies.sort_by_key(|a| a.1);
+
+    let mut result = 1;
+    frequencies
+        .iter()
+        .rev()
+        .take(3)
+        .for_each(|(v, _)| result *= v);
+    println!("Part 1: {}", result);
+
+    let mut result = 1;
+    frequencies
+        .iter()
+        .take(3)
+        .for_each(|(v, _)| result *= v);
+    println!("Part 2: {}", result);
 
     Ok(())
 }
