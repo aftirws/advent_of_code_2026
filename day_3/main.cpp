@@ -23,25 +23,6 @@ int err_exit(const char* msg)
     return 1;
 }
 
-inline coords_vec collect_tree_coords(map_2d& map)
-{
-    coords_vec trees;
-    trees.reserve(1574);
-
-    for (int row = 0; row < MAP_SIZE; ++row)
-    {
-        for (int col = 0; col < MAP_SIZE; ++col)
-        {
-            if (map[row][col] == TREE)
-            {
-                trees.push_back(coords{row + 1, col + 1});
-            }
-        }
-    }
-
-    return trees;
-}
-
 int main(int argc, char **argv)
 {
     if (argc < 2) return err_exit("File arg not provided");
@@ -53,6 +34,14 @@ int main(int argc, char **argv)
     int i = 0;
     while (file >> map[i]) ++i;
 
-    coords_vec trees = collect_tree_coords(map);
+    // Stop at found tree.
+    // Look ahead for next trees in row and save them.
+    // Look below if any distance to the right
+    // matches a downward distance.
+    // If yes, check if there's a fourth tree
+    // to complete the square.
+    // If there is such, add to the square counter.
+
+    int square_count = 0;
 
 }
