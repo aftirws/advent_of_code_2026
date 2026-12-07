@@ -111,4 +111,6 @@ int main(int argc, char **argv)
 
     if (tests() != 0) return err_exit("tests failed");
     cout << "tests passed" << '\n';
+
+    cout << "Result: " << square_count(map, MAP_SIZE);
 }
