@@ -23,6 +23,73 @@ int err_exit(const char* msg)
     return 1;
 }
 
+int square_count(map_2d& map, int map_size)
+{
+    int result = 0;
+
+    for (int row = 0; row < map_size; row++)
+    {
+        for (int col = 0; col < map_size; col++)
+        {
+            if (map[row][col] == TREE)
+            {
+                vector<int> found;
+                for (int i = col + 1; i < map_size; i++)
+                {
+                    if (map[row][i] == TREE)
+                    {
+                        found.push_back(i);
+                    }
+                }
+
+                for (int x : found)
+                {
+                    int m = x - col;
+                    bool is_square =
+                        map[row + m][col]     == TREE &&
+                        map[row + m][col + m] == TREE;
+
+                    if (is_square) result += 1;
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+int tests()
+{
+    ifstream map_1 ("samples/map_1.txt" );
+    ifstream map_2 ("samples/map_2.txt" );
+    ifstream map_5 ("samples/map_5.txt" );
+    ifstream map_30("samples/map_30.txt");
+
+    int sz = 5;
+    map_2d buf;
+    int i = 0;
+    while (map_1 >> buf[i]) i++;
+    if (square_count(buf, sz) != 1)
+        return err_exit("map_1");
+
+    i = 0;
+    while (map_2 >> buf[i]) i++;
+    if (square_count(buf, sz) != 2)
+        return err_exit("map_2");
+
+    i = 0;
+    while (map_5 >> buf[i]) i++;
+    if (square_count(buf, sz) != 5)
+        return err_exit("map_5");
+
+    i = 0;
+    while (map_30 >> buf[i]) i++;
+    if (square_count(buf, sz) != 30)
+        return err_exit("map_30");
+
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc < 2) return err_exit("File arg not provided");
@@ -42,35 +109,6 @@ int main(int argc, char **argv)
     // to complete the square.
     // If there is such, add to the square counter.
 
-    int square_count = 0;
-
-    for (int row = 0; row < MAP_SIZE; row++)
-    {
-        for (int col = 0; col < MAP_SIZE; col++)
-        {
-            if (map[row][col] == TREE)
-            {
-                vector<int> found;
-                for (int i = row + 1; i < MAP_SIZE; i++)
-                {
-                    if (map[i][col] == TREE)
-                    {
-                        found.push_back(i);
-                    }
-                }
-
-                for (int x : found)
-                {
-                    int m = x - row;
-                    bool is_square =
-                        map[row + m][col]     == TREE &&
-                        map[row + m][col + m] == TREE;
-
-                    if (is_square) square_count += 1;
-                }
-            }
-        }
-    }
-
-    cout << square_count << '\n';
+    if (tests() != 0) return err_exit("tests failed");
+    cout << "tests passed" << '\n';
 }
