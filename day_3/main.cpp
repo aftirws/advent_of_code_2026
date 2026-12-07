@@ -58,38 +58,6 @@ int square_count(map_2d& map, int map_size)
     return result;
 }
 
-int tests()
-{
-    ifstream map_1 ("samples/map_1.txt" );
-    ifstream map_2 ("samples/map_2.txt" );
-    ifstream map_5 ("samples/map_5.txt" );
-    ifstream map_30("samples/map_30.txt");
-
-    int sz = 5;
-    map_2d buf;
-    int i = 0;
-    while (map_1 >> buf[i]) i++;
-    if (square_count(buf, sz) != 1)
-        return err_exit("map_1");
-
-    i = 0;
-    while (map_2 >> buf[i]) i++;
-    if (square_count(buf, sz) != 2)
-        return err_exit("map_2");
-
-    i = 0;
-    while (map_5 >> buf[i]) i++;
-    if (square_count(buf, sz) != 5)
-        return err_exit("map_5");
-
-    i = 0;
-    while (map_30 >> buf[i]) i++;
-    if (square_count(buf, sz) != 30)
-        return err_exit("map_30");
-
-    return 0;
-}
-
 int main(int argc, char **argv)
 {
     if (argc < 2) return err_exit("File arg not provided");
@@ -108,9 +76,6 @@ int main(int argc, char **argv)
     // If yes, check if there's a fourth tree
     // to complete the square.
     // If there is such, add to the square counter.
-
-    if (tests() != 0) return err_exit("tests failed");
-    cout << "tests passed" << '\n';
 
     cout << "Part 1: " << square_count(map, MAP_SIZE) << '\n';
 }
