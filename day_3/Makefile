@@ -1,2 +1,2 @@
 build:
-	@clang++ -Wall -Wextra main.cpp -o run
+	@clang++ -std=c++23 -Wall -Wextra main.cpp -o run
