@@ -32,7 +32,7 @@ int main(int argc, char **argv)
 
     map_2d map;
     int i = 0;
-    while (file >> map[i]) ++i;
+    while (file >> map[i]) i++;
 
     // Stop at found tree.
     // Look ahead for next trees in row and save them.
@@ -44,4 +44,33 @@ int main(int argc, char **argv)
 
     int square_count = 0;
 
+    for (int row = 0; row < MAP_SIZE; row++)
+    {
+        for (int col = 0; col < MAP_SIZE; col++)
+        {
+            if (map[row][col] == TREE)
+            {
+                vector<int> found;
+                for (int i = row + 1; i < MAP_SIZE; i++)
+                {
+                    if (map[i][col] == TREE)
+                    {
+                        found.push_back(i);
+                    }
+                }
+
+                for (int x : found)
+                {
+                    int m = x - row;
+                    bool is_square =
+                        map[row + m][col]     == TREE &&
+                        map[row + m][col + m] == TREE;
+
+                    if (is_square) square_count += 1;
+                }
+            }
+        }
+    }
+
+    cout << square_count << '\n';
 }
