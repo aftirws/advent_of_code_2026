@@ -5,9 +5,11 @@
 #include <string>
 #include <unordered_map>
 
+using namespace std;
+
 int err_exit(const char* msg)
 {
-    std::cerr << msg << '\n';
+    cerr << msg << '\n';
     return 1;
 }
 
@@ -37,7 +39,7 @@ int distance(char current, char instruction)
     return (d > 0) ? d : d + 6;
 }
 
-int part_1(std::string_view instructions)
+int part_1(string_view instructions)
 {
     char current = 'r';
     int dist = 0;
@@ -52,11 +54,11 @@ int part_1(std::string_view instructions)
     return total;
 }
 
-int part_2(std::string instructions)
+int part_2(string instructions)
 {
-    std::array<char, 6> arr = {'r', 'v', 'b', 'g', 'y', 'o'};
-    std::unordered_map<char, int> map;
-    std::string rearranged;
+    array<char, 6> arr = {'r', 'v', 'b', 'g', 'y', 'o'};
+    unordered_map<char, int> map;
+    string rearranged;
     rearranged.reserve(instructions.length());
 
     for (char c : instructions) map[c] += 1;
@@ -76,12 +78,12 @@ int main(int argc, char **argv)
 {
     if (argc < 2) return err_exit("File arg not provided");
 
-    std::ifstream file(argv[1]);
+    ifstream file(argv[1]);
     if (!file) return err_exit("Failed to open file");
 
-    std::string instructions;
+    string instructions;
     file >> instructions;
 
-    std::cout << part_1(instructions) << '\n';
-    std::cout << part_2(instructions) << '\n';
+    cout << part_1(instructions) << '\n';
+    cout << part_2(instructions) << '\n';
 }
