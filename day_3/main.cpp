@@ -23,7 +23,7 @@ int err_exit(const char* msg)
     return 1;
 }
 
-int square_count(map_2d& map, int map_size)
+int part_1(map_2d& map, int map_size)
 {
     int result = 0;
 
@@ -77,5 +77,5 @@ int main(int argc, char **argv)
     // to complete the square.
     // If there is such, add to the square counter.
 
-    cout << "Part 1: " << square_count(map, MAP_SIZE) << '\n';
+    cout << "Part 1: " << part_1(map, MAP_SIZE) << '\n';
 }
