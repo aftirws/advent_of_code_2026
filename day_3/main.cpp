@@ -69,13 +69,5 @@ int main(int argc, char **argv)
     int i = 0;
     while (file >> map[i]) i++;
 
-    // Stop at found tree.
-    // Look ahead for next trees in row and save them.
-    // Look below if any distance to the right
-    // matches a downward distance.
-    // If yes, check if there's a fourth tree
-    // to complete the square.
-    // If there is such, add to the square counter.
-
     cout << "Part 1: " << part_1(map, MAP_SIZE) << '\n';
 }
